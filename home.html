@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.hero {
+    height: 90vh;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.btn-cta {
+    padding: 12px 28px;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+.features {
+    padding: 80px 40px;
+    background: #f8fafc;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    text-align: center;
+}
+</style>
+
+<div class="hero">
+    <div>
+        <h1>Smarter Hiring Starts Here</h1>
+        <p>AI-powered resume screening for modern recruitment teams.</p>
+        <a href="/login" class="btn btn-primary btn-cta me-3">Get Started</a>
+        <a href="/register" class="btn btn-outline-light btn-cta">Create Account</a>
+    </div>
+</div>
+
+<div class="features">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <h4>AI Resume Ranking</h4>
+                    <p>Automatically rank candidates using semantic similarity.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <h4>Skill Gap Analysis</h4>
+                    <p>Identify missing skills instantly.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <h4>Recruiter Dashboard</h4>
+                    <p>Track analytics and performance insights.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

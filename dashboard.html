@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <div class="card p-3 text-center">
+      <h5>Total Resumes</h5>
+      <h2>{{ total }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-3 text-center">
+      <h5>Average Score</h5>
+      <h2>{{ avg_score }}%</h2>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-3 text-center">
+      <h5>Top Score</h5>
+      <h2>{{ max_score }}%</h2>
+    </div>
+  </div>
+</div>
+
+<h2>Recruiter Dashboard</h2>
+
+<p><strong>Average Match Score:</strong> {{ avg_score }}%</p>
+
+<hr>
+
+<h3>Upload Resumes</h3>
+
+<form action="/analyze" method="post" enctype="multipart/form-data">
+    <textarea name="job_desc" rows="6" placeholder="Paste Job Description here..." required></textarea><br><br>
+    <input type="file" name="resumes" multiple required><br><br>
+    <button type="submit">Analyze</button>
+</form>
+
+<hr>
+
+<h3>Ranked Resumes</h3>
+
+{% for resume in resumes %}
+<div class="card">
+    {{ resume.filename }} - {{ resume.score }}%
+</div>
+{% endfor %}
+
+{% endblock %}b

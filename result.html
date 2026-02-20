@@ -1,0 +1,49 @@
+<h3 class="mb-4">Resume Ranking Results</h3>
+
+<table class="table table-bordered table-striped shadow">
+  <thead class="table-dark">
+    <tr>
+      <th>Rank</th>
+      <th>Resume</th>
+      <th>Score</th>
+      <th>Matched Skills</th>
+      <th>Missing Skills</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in results %}
+    <tr>
+      <td>{{ loop.index }}</td>
+
+      <td>{{ r.name }}</td>
+
+      <td><strong>{{ r.score }}%</strong></td>
+
+      <td>
+        {% for skill in r.matched %}
+          <span class="badge bg-success mb-1">{{ skill }}</span>
+        {% endfor %}
+      </td>
+
+      <td>
+        {% for skill in r.missing %}
+          <span class="badge bg-danger mb-1">{{ skill }}</span>
+        {% endfor %}
+      </td>
+
+      <td>
+        {% if r.score > 75 %}
+          <span class="badge bg-success">Highly Recommended</span>
+        {% elif r.score > 50 %}
+          <span class="badge bg-warning text-dark">Recommended</span>
+        {% else %}
+          <span class="badge bg-danger">Low Match</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<a href="/dashboard" class="btn btn-primary mt-3">Back to Dashboard</a>
